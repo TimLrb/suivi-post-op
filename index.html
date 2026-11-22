@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionnaire de suivi post-opératoire — Dr Lerebour</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f2f6fa;
+      color: #1c2b36;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(28, 43, 54, 0.08);
+      padding: 28px 22px 34px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    header .emoji { font-size: 34px; }
+    h1 { font-size: 21px; margin: 8px 0 4px; }
+    header p { color: #5a6b78; font-size: 14px; }
+    .intro {
+      background: #eaf3fb;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #33506b;
+      margin: 18px 0 22px;
+    }
+    fieldset {
+      border: none;
+      margin-bottom: 22px;
+    }
+    legend, .q-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .q-number { color: #0d6efd; margin-right: 4px; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #c6d4de;
+      border-radius: 9px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fbfdff;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: #0d6efd;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .choices label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid #c6d4de;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #fbfdff;
+    }
+    .choices label:has(input:checked) {
+      border-color: #0d6efd;
+      background: #eaf3fb;
+    }
+    .choices input { width: 18px; height: 18px; accent-color: #0d6efd; }
+    .dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .dual .q-title { font-size: 14px; }
+    .scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .scale label {
+      flex: 1 0 32px;
+      text-align: center;
+      padding: 8px 0;
+      border: 1.5px solid #c6d4de;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #fbfdff;
+    }
+    .scale label:has(input:checked) {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #fff;
+    }
+    .scale input { display: none; }
+    .scale-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5a6b78;
+      margin-top: 4px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #0d6efd;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    button[type="submit"]:disabled { background: #9db9d8; cursor: wait; }
+    .consent {
+      font-size: 13px;
+      color: #5a6b78;
+      margin-top: 14px;
+      background: #f2f4f6;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .hidden { display: none; }
+    .message-page {
+      text-align: center;
+      padding: 40px 10px;
+    }
+    .message-page .emoji { font-size: 44px; }
+    .message-page h1 { font-size: 20px; margin: 14px 0 8px; }
+    .message-page p { color: #5a6b78; font-size: 15px; }
+    .error-page { color: #b02a37; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div id="gate" class="message-page error-page" style="display:none;">
+      <div class="emoji">🔒</div>
+      <h1>Lien non valide</h1>
+      <p>Ce questionnaire est privé.<br>
+      Merci d'utiliser le lien complet qui vous a été envoyé.</p>
+    </div>
+
+    <div id="form-page" class="hidden">
+      <header>
+        <div class="emoji">🩺</div>
+        <h1>Questionnaire de suivi post-opératoire</h1>
+        <p>Cabinet du Dr Lerebour — à 1 mois de votre intervention</p>
+      </header>
+
+      <div class="intro">
+        Bonjour, votre opération a eu lieu il y a environ un mois.
+        Vos réponses nous aident à vérifier que tout se passe bien et à améliorer notre prise en charge.
+        Cela prend moins de 2 minutes.
+      </div>
+
+      <form id="form">
+        <fieldset>
+          <div class="q-title"><span class="q-number">1.</span>Quelle intervention avez-vous bénéficiée avec le Dr Lerebour&nbsp;?</div>
+          <input type="text" id="q1" name="intervention" placeholder="Ex. : prothèse de genou, arthroscopie…" required>
+        </fieldset>
+
+        <fieldset>
+          <div class="q-title"><span class="q-number">2.</span>Ressentez-vous une amélioration&nbsp;?</div>
+          <div class="choices">
+            <label><input type="radio" name="amelioration" value="Oui, beaucoup" required> Oui, beaucoup</label>
+            <label><input type="radio" name="amelioration" value="Oui, un peu"> Oui, un peu</label>
+            <label><input type="radio" name="amelioration" value="Non, pas d'amélioration"> Non, pas d'amélioration</label>
+            <label><input type="radio" name="amelioration" value="La situation est pire"> La situation est pire</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="q-title"><span class="q-number">3.</span>Votre niveau de douleur (1 = très faible, 10 = très forte)</div>
+          <div class="dual">
+            <div>
+              <div class="q-title">Avant la procédure</div>
+              <div class="scale" id="avant"></div>
+            </div>
+            <div>
+              <div class="q-title">Actuellement</div>
+              <div class="scale" id="actuel"></div>
+            </div>
+          </div>
+          <div class="scale-caption"><span>1 — très faible</span><span>10 — très forte</span></div>
+        </fieldset>
+
+        <fieldset>
+          <div class="q-title"><span class="q-number">4.</span>Est-ce que les jours suivant votre intervention ont été douloureux&nbsp;?</div>
+          <div class="choices">
+            <label><input type="radio" name="suite_douloureuse" value="Oui" required> Oui</label>
+            <label><input type="radio" name="suite_douloureuse" value="Non"> Non</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="q-title"><span class="q-number">5.</span>Êtes-vous satisfait par la prise en charge globale&nbsp;?</div>
+          <div class="choices">
+            <label><input type="radio" name="satisfaction" value="Oui" required> Oui</label>
+            <label><input type="radio" name="satisfaction" value="Non"> Non</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="q-title"><span class="q-number">6.</span>Avez-vous des remarques à ajouter&nbsp;?</div>
+          <textarea id="q6" name="remarques" placeholder="Ce que vous voulez partager avec l'équipe médicale (facultatif)"></textarea>
+        </fieldset>
+
+        <button type="submit" id="submit-btn">Envoyer mes réponses</button>
+
+        <p class="consent">
+          🔒 Vos réponses sont confidentielles et consultées uniquement par l'équipe médicale.
+          Elles ne servent qu'au suivi post-opératoire. Conformément au RGPD, vous pouvez
+          demander leur suppression à tout moment auprès du cabinet.
+        </p>
+      </form>
+    </div>
+
+    <div id="success-page" class="message-page hidden">
+      <div class="emoji">✅</div>
+      <h1>Merci pour vos réponses&nbsp;!</h1>
+      <p>Elles ont bien été transmises au cabinet.<br>
+      Si votre situation le nécessite, nous vous recontacterons.</p>
+    </div>
+
+    <div id="error-page" class="message-page error-page hidden">
+      <div class="emoji">⚠️</div>
+      <h1>Une erreur est survenue</h1>
+      <p>Vos réponses n'ont pas pu être envoyées.<br>
+      Merci de vérifier votre connexion et de réessayer.</p>
+      <button type="submit" onclick="location.reload()" style="margin-top:16px; padding:11px 22px; background:#0d6efd; color:#fff; border:none; border-radius:9px; font-size:15px; cursor:pointer;">Réessayer</button>
+    </div>
+
+  </div>
+
+  <script>
+    var ACCESS_TOKEN = "REMPLACER_PAR_UN_CODE_SECRET";
+
+    var WEBAPP_URL = "REMPLACER_PAR_L_URL_DU_SCRIPT_GOOGLE";
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var token = params.get("t") || "";
+      if (token !== ACCESS_TOKEN || ACCESS_TOKEN === "REMPLACER_PAR_UN_CODE_SECRET") {
+        document.getElementById("gate").style.display = "block";
+        return;
+      }
+      var avant = document.getElementById("avant");
+      var actuel = document.getElementById("actuel");
+      for (var i = 1; i <= 10; i++) {
+        avant.insertAdjacentHTML("beforeend",
+          '<label><input type="radio" name="douleur_avant" value="' + i + '" required>' + i + '</label>');
+        actuel.insertAdjacentHTML("beforeend",
+          '<label><input type="radio" name="douleur_actuelle" value="' + i + '" required>' + i + '</label>');
+      }
+      document.getElementById("form-page").classList.remove("hidden");
+    })();
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Envoi en cours…";
+
+      var form = e.target;
+      var data = {
+        token: ACCESS_TOKEN,
+        intervention: form.intervention.value,
+        amelioration: form.amelioration.value,
+        douleur_avant: form.douleur_avant.value,
+        douleur_actuelle: form.douleur_actuelle.value,
+        suite_douloureuse: form.suite_douloureuse.value,
+        satisfaction: form.satisfaction.value,
+        remarques: form.remarques.value
+      };
+
+      fetch(WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) {
+          if (!res.ok) { throw new Error("HTTP " + res.status); }
+          return res.json();
+        })
+        .then(function (json) {
+          if (json.status === "ok") {
+            document.getElementById("form-page").classList.add("hidden");
+            document.getElementById("success-page").classList.remove("hidden");
+            window.scrollTo(0, 0);
+          } else {
+            throw new Error(json.status);
+          }
+        })
+        .catch(function () {
+          document.getElementById("form-page").classList.add("hidden");
+          document.getElementById("error-page").classList.remove("hidden");
+          window.scrollTo(0, 0);
+        });
+    });
+  </script>
+</body>
+</html>
