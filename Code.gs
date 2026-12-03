@@ -40,10 +40,11 @@ function onOpen() {
  */
 function formaterTableau() {
   var sheet = getSheet_();
-  var lastCol = 8;
+  var lastCol = HEADERS.length;
   var lastRow = Math.max(sheet.getLastRow(), 1);
 
-  // En-tête
+  // En-tête (met aussi à jour les intitulés si le formulaire évolue)
+  sheet.getRange(1, 1, 1, lastCol).setValues([HEADERS]);
   var header = sheet.getRange(1, 1, 1, lastCol);
   header.setBackground(COLORS.headerBg)
     .setFontColor(COLORS.headerFg)
@@ -68,18 +69,20 @@ function formaterTableau() {
 
   // Largeurs de colonnes
   sheet.setColumnWidth(1, 150);   // Date
-  sheet.setColumnWidth(2, 220);   // Intervention
-  sheet.setColumnWidth(3, 170);   // Amélioration
-  sheet.setColumnWidth(4, 130);   // Douleur avant
-  sheet.setColumnWidth(5, 140);   // Douleur actuelle
-  sheet.setColumnWidth(6, 150);   // Jours douloureux
-  sheet.setColumnWidth(7, 170);   // Satisfaction
-  sheet.setColumnWidth(8, 420);   // Remarques
+  sheet.setColumnWidth(2, 120);   // Nom (3 lettres)
+  sheet.setColumnWidth(3, 150);   // Date de naissance
+  sheet.setColumnWidth(4, 240);   // Intervention
+  sheet.setColumnWidth(5, 170);   // Amélioration
+  sheet.setColumnWidth(6, 130);   // Douleur avant
+  sheet.setColumnWidth(7, 140);   // Douleur actuelle
+  sheet.setColumnWidth(8, 150);   // Jours douloureux
+  sheet.setColumnWidth(9, 170);   // Satisfaction
+  sheet.setColumnWidth(10, 420);  // Remarques
 
   // Bordures fines + centrage des colonnes de notes oui/non et échelles
   sheet.getRange(1, 1, lastRow, lastCol)
     .setBorder(true, true, true, true, true, true, COLORS.border, SpreadsheetApp.BorderStyle.SOLID);
-  sheet.getRange(2, 4, Math.max(lastRow - 1, 1), 4)
+  sheet.getRange(2, 6, Math.max(lastRow - 1, 1), 4)
     .setHorizontalAlignment("center");
   sheet.getRange(2, 1, Math.max(lastRow - 1, 1), lastCol)
     .setVerticalAlignment("middle");
@@ -102,6 +105,8 @@ function doPost(e) {
     var sheet = getSheet_();
     sheet.appendRow([
       new Date(),
+      String(data.nom || "").toUpperCase(),
+      String(data.naissance || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1"),
       String(data.intervention || ""),
       String(data.amelioration || ""),
       String(data.douleur_avant || ""),
@@ -122,16 +127,7 @@ function getSheet_() {
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow([
-      "Date",
-      "Intervention",
-      "Amélioration",
-      "Douleur avant (1-10)",
-      "Douleur actuelle (1-10)",
-      "Jours suivants douloureux",
-      "Satisfaction prise en charge",
-      "Remarques"
-    ]);
+    sheet.appendRow(HEADERS);
   }
   return sheet;
 }
