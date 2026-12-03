@@ -244,6 +244,7 @@
       <h1>Une erreur est survenue</h1>
       <p>Vos réponses n'ont pas pu être envoyées.<br>
       Merci de vérifier votre connexion et de réessayer.</p>
+      <p id="error-detail" style="font-size:13px; margin-top:10px;"></p>
       <button type="submit" onclick="location.reload()" style="margin-top:16px; padding:11px 22px; background:#0d6efd; color:#fff; border:none; border-radius:9px; font-size:15px; cursor:pointer;">Réessayer</button>
     </div>
 
@@ -305,10 +306,12 @@
             document.getElementById("success-page").classList.remove("hidden");
             window.scrollTo(0, 0);
           } else {
-            throw new Error(json.status);
+            throw new Error("réponse du serveur : " + json.status);
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          var d = document.getElementById("error-detail");
+          if (d && err && err.message) { d.textContent = "Détail : " + err.message; }
           document.getElementById("form-page").classList.add("hidden");
           document.getElementById("error-page").classList.remove("hidden");
           window.scrollTo(0, 0);
