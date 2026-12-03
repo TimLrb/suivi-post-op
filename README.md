@@ -24,7 +24,7 @@ Utilisez le **même code** aux étapes 2 et 3.
 1. Créez un Google Sheet : [sheets.new](https://sheets.new) — nommez-le `Suivi post-opératoire`.
 2. Menu **Extensions → Apps Script**.
 3. Supprimez le code présent et collez le contenu de `Code.gs`.
-4. Remplacez `REMPLACER_PAR_UN_CODE_SECRET` par votre code secret (ligne 18).
+4. Remplacez `REMPLACER_PAR_UN_CODE_SECRET` par votre code secret (ligne 16 : `var ACCESS_TOKEN = "..."`).
 5. Cliquez **Déployer → Nouveau déploiement** :
    - Type : **Application Web**
    - Exécuter en tant que : **Moi**
