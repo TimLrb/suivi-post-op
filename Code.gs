@@ -17,6 +17,76 @@ var ACCESS_TOKEN = "REMPLACER_PAR_UN_CODE_SECRET";
 
 var SHEET_NAME = "Réponses";
 
+var COLORS = {
+  headerBg: "#0d6efd",
+  headerFg: "#ffffff",
+  bandOdd: "#eaf3fb",
+  bandEven: "#ffffff",
+  border: "#c6d4de"
+};
+
+/** Menu affiché à l'ouverture du tableur. */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu("🎨 Suivi")
+    .addItem("Mettre en forme le tableau", "formaterTableau")
+    .addToUi();
+}
+
+/**
+ * Mise en forme complète de l'onglet « Réponses » :
+ * en-tête bleu, lignes alternées, dates lisibles, largeurs ajustées.
+ * À lancer depuis le menu 🎨 Suivi (ou exécuter dans l'éditeur).
+ */
+function formaterTableau() {
+  var sheet = getSheet_();
+  var lastCol = 8;
+  var lastRow = Math.max(sheet.getLastRow(), 1);
+
+  // En-tête
+  var header = sheet.getRange(1, 1, 1, lastCol);
+  header.setBackground(COLORS.headerBg)
+    .setFontColor(COLORS.headerFg)
+    .setFontWeight("bold")
+    .setVerticalAlignment("middle")
+    .setWrap(true);
+  sheet.setRowHeight(1, 40);
+  sheet.setFrozenRows(1);
+
+  // Lignes alternées (réinitialise puis applique)
+  if (sheet.getRowBandingRanges && sheet.getBandings().length) {
+    sheet.getBandings().forEach(function (b) { b.remove(); });
+  }
+  if (lastRow > 1) {
+    var body = sheet.getRange(2, 1, lastRow - 1, lastCol);
+    body.setBackground(null);
+    body.applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_BLUE, false, false);
+  }
+
+  // Format de date lisible sur toute la colonne A
+  sheet.getRange("A2:A").setNumberFormat("dd/mm/yyyy hh:mm");
+
+  // Largeurs de colonnes
+  sheet.setColumnWidth(1, 150);   // Date
+  sheet.setColumnWidth(2, 220);   // Intervention
+  sheet.setColumnWidth(3, 170);   // Amélioration
+  sheet.setColumnWidth(4, 130);   // Douleur avant
+  sheet.setColumnWidth(5, 140);   // Douleur actuelle
+  sheet.setColumnWidth(6, 150);   // Jours douloureux
+  sheet.setColumnWidth(7, 170);   // Satisfaction
+  sheet.setColumnWidth(8, 420);   // Remarques
+
+  // Bordures fines + centrage des colonnes de notes oui/non et échelles
+  sheet.getRange(1, 1, lastRow, lastCol)
+    .setBorder(true, true, true, true, true, true, COLORS.border, SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange(2, 4, Math.max(lastRow - 1, 1), 4)
+    .setHorizontalAlignment("center");
+  sheet.getRange(2, 1, Math.max(lastRow - 1, 1), lastCol)
+    .setVerticalAlignment("middle");
+
+  SpreadsheetApp.getUi && sheet && SpreadsheetApp.getActive().toast("Tableau mis en forme ✓", "🎨 Suivi", 5);
+}
+
 function doGet() {
   return json_({ status: "ok", service: "suivi-post-operatoire" });
 }
@@ -62,10 +132,6 @@ function getSheet_() {
       "Satisfaction prise en charge",
       "Remarques"
     ]);
-    sheet.getRange(1, 1, 1, 8).setFontWeight("bold");
-    sheet.setFrozenRows(1);
-    sheet.setColumnWidth(1, 160);
-    sheet.setColumnWidth(8, 400);
   }
   return sheet;
 }
