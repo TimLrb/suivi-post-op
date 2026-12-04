@@ -61,7 +61,9 @@ function formaterTableau() {
   if (lastRow > 1) {
     var body = sheet.getRange(2, 1, lastRow - 1, lastCol);
     body.setBackground(null);
-    body.applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_BLUE, false, false);
+    for (var r = 2; r <= lastRow; r++) {
+      sheet.getRange(r, 1, 1, lastCol).setBackground((r % 2 === 0) ? COLORS.bandOdd : COLORS.bandEven);
+    }
   }
 
   // Format de date lisible sur toute la colonne A
